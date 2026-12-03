@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio – Vorname Nachname</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&family=Inter:wght@400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Unsichtbarer Filter: macht die Buchstabenkanten unregelmäßig wie bei einem Stempel -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="stempel-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="rauschen"/>
+      <feDisplacementMap in="SourceGraphic" in2="rauschen" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- 1. TITELSEITE -->
+  <header id="start" class="hell titelseite">
+    <h1 class="riesentitel stempel-titel">[PORTFOLIO]</h1>
+    <p class="mono scroll-hinweis">Scrollen &#8595;</p>
+  </header>
+
+  <!-- 2. ÜBER MICH -->
+  <section id="ueber-mich" class="dunkel">
+    <figure class="portrait">
+      <img src="bilder/portrait.jpg" alt="Porträt von Eva">
+    </figure>
+
+    <div class="ueber-inhalt">
+      <h2 class="begruessung"><span>Hey,</span><br><span>ich</span> <span>bin</span> <span>Eva<span class="punkt">.</span></span></h2>
+      <p class="ueber-kurztext">Ich studiere Medientechnik und liebe es, gestalterisch und kreativ zu arbeiten. Besonders begeistern mich Filme – und am liebsten verbinde ich Handgemachtes mit Digitalem.</p>
+
+      <div class="info-raster">
+        <div class="info-block"><span class="info-nr">01</span>
+          <h3>AUSBILDUNG</h3>
+          <p class="mono">2024 – heute<br>Technische Hochschule Deggendorf<br>Medientechnik · 5. Semester</p>
+          <p class="mono abstand-oben">2020 – 2023<br>FOSBOS Weiden<br>Zweig Gestaltung</p>
+        </div>
+        <div class="info-block"><span class="info-nr">02</span>
+          <h3>SPRACHEN</h3>
+          <p class="mono">Deutsch – Muttersprache<br>Englisch – C1</p>
+          <h3 class="abstand-oben">KONTAKT</h3>
+          <p class="mono">
+            <a href="mailto:eva.ford.maria@gmail.com">eva.ford.maria@gmail.com</a><br>
+            <a href="https://www.instagram.com/evamaart" target="_blank" rel="noopener">Instagram: @evamaart</a>
+          </p>
+        </div>
+        <div class="info-block info-breit"><span class="info-nr">03</span>
+          <h3>SKILLS</h3>
+          <div class="skills">
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/photoshop.png" alt="" data-kurz="Ps">
+            <span class="skill-name">Adobe Photoshop</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/illustrator.png" alt="" data-kurz="Ai">
+            <span class="skill-name">Adobe Illustrator</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/indesign.png" alt="" data-kurz="Id">
+            <span class="skill-name">Adobe InDesign</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/premiere.png" alt="" data-kurz="Pr">
+            <span class="skill-name">Adobe Premiere Pro</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/audition.png" alt="" data-kurz="Au">
+            <span class="skill-name">Adobe Audition</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/figma.png" alt="" data-kurz="Fg">
+            <span class="skill-name">Figma</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/unreal.png" alt="" data-kurz="UE">
+            <span class="skill-name">Unreal Engine</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/vscode.png" alt="" data-kurz="VS">
+            <span class="skill-name">Visual Studio Code</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/davinci.png" alt="" data-kurz="DR">
+            <span class="skill-name">DaVinci Resolve</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/protools.png" alt="" data-kurz="PT">
+            <span class="skill-name">Pro Tools</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/reaper.png" alt="" data-kurz="Rp">
+            <span class="skill-name">Reaper</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/touchdesigner.png" alt="" data-kurz="TD">
+            <span class="skill-name">TouchDesigner</span>
+          </div>
+          <div class="skill">
+            <img class="skill-icon" src="bilder/icons/microsoft365.png" alt="" data-kurz="365">
+            <span class="skill-name">Microsoft 365 (Word, Excel …)</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INHALT -->
+  <section id="inhalt" class="hell">
+    <h2 class="riesentitel">[INHALT<span class="punkt">.</span>]</h2>
+    <ol class="inhaltsliste">
+      <li><a href="#stempeldruck"><span class="nummer">01</span>STEMPELDRUCK</a></li>
+      <li><a href="#film"><span class="nummer">02</span>FILM</a></li>
+      <li><a href="#fotografie"><span class="nummer">03</span>FOTOGRAFIE PROJEKTE</a></li>
+      <li><a href="#animation"><span class="nummer">04</span>2D ANIMATION</a></li>
+      <li><a href="#programmierung"><span class="nummer">05</span>PROGRAMMIERUNG</a></li>
+      <li><a href="#illustration"><span class="nummer">06</span>ILLUSTRATION</a></li>
+      <li><a href="#kunst"><span class="nummer">07</span>FREIE KUNST</a></li>
+    </ol>
+  </section>
+
+  <!-- 3b. STEMPELDRUCK -->
+  <section id="stempeldruck" class="dunkel">
+    <!-- Laufendes Musterband (dein eigenes Muster als Markenzeichen) -->
+    <div class="muster-band" aria-hidden="true"></div>
+
+    <div class="stempel-intro">
+      <div>
+        <h2 class="werk-titel">[STEMPEL&shy;DRUCK<span class="punkt">.</span>]</h2>
+        <p>Was mich am Stempeldruck reizt: Mit begrenzten Mitteln lässt sich erstaunlich viel anstellen. Aus derselben Basis entsteht jedes Mal ein völlig anderes Bild, sobald ich anfange, den Stempel zu drehen, zu versetzen, die Farbe zu wechseln oder Motive übereinanderzulegen.</p>
+        <p>Gerade dieses Ausprobieren auf Papier macht für mich den Stempeldruck aus.</p>
+        <p class="mono">2023 · 3 Stempel · Moosgummi</p>
+      </div>
+      <figure class="stempel-werkzeug">
+        <img src="bilder/stempel-werkzeug.jpg" alt="Die selbstgeschnitzten Stempel">
+        <figcaption class="mono">Die Werkzeuge · 3 Stempel</figcaption>
+      </figure>
+    </div>
+
+    <p class="mono stempel-hinweis">15 Muster · aus 3 Stempeln</p>
+    <div class="druck-wand">
+        <img class="druck" src="bilder/druck-01.jpg" alt="Stempeldruck – Muster 1">
+        <img class="druck" src="bilder/druck-02.jpg" alt="Stempeldruck – Muster 2">
+        <img class="druck" src="bilder/druck-03.jpg" alt="Stempeldruck – Muster 3">
+        <img class="druck" src="bilder/druck-04.jpg" alt="Stempeldruck – Muster 4">
+        <img class="druck" src="bilder/druck-05.jpg" alt="Stempeldruck – Muster 5">
+        <img class="druck" src="bilder/druck-06.jpg" alt="Stempeldruck – Muster 6">
+        <img class="druck" src="bilder/druck-07.jpg" alt="Stempeldruck – Muster 7">
+        <img class="druck" src="bilder/druck-08.jpg" alt="Stempeldruck – Muster 8">
+        <img class="druck" src="bilder/druck-09.jpg" alt="Stempeldruck – Muster 9">
+        <img class="druck" src="bilder/druck-10.jpg" alt="Stempeldruck – Muster 10">
+        <img class="druck" src="bilder/druck-11.jpg" alt="Stempeldruck – Muster 11">
+        <img class="druck" src="bilder/druck-12.jpg" alt="Stempeldruck – Muster 12">
+        <img class="druck" src="bilder/druck-13.jpg" alt="Stempeldruck – Muster 13">
+        <img class="druck" src="bilder/druck-14.jpg" alt="Stempeldruck – Muster 14">
+        <img class="druck" src="bilder/druck-15.jpg" alt="Stempeldruck – Muster 15">
+    </div>
+
+    <!-- Das Stempeldruck-Magazin zum Durchblättern -->
+    <div class="magazin">
+      <div class="magazin-buch-bereich">
+        <div class="buch">
+          <img class="fest fest-links" src="bilder/magazin-01-links.jpg" alt="Magazin Seite 1">
+          <img class="fest fest-rechts" src="bilder/magazin-07-rechts.jpg" alt="Magazin Seite 14">
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-01-rechts.jpg" alt="Magazin Seite 2">
+          <img class="hinten" src="bilder/magazin-02-links.jpg" alt="Magazin Seite 3">
+        </div>
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-02-rechts.jpg" alt="Magazin Seite 4">
+          <img class="hinten" src="bilder/magazin-03-links.jpg" alt="Magazin Seite 5">
+        </div>
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-03-rechts.jpg" alt="Magazin Seite 6">
+          <img class="hinten" src="bilder/magazin-04-links.jpg" alt="Magazin Seite 7">
+        </div>
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-04-rechts.jpg" alt="Magazin Seite 8">
+          <img class="hinten" src="bilder/magazin-05-links.jpg" alt="Magazin Seite 9">
+        </div>
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-05-rechts.jpg" alt="Magazin Seite 10">
+          <img class="hinten" src="bilder/magazin-06-links.jpg" alt="Magazin Seite 11">
+        </div>
+        <div class="blatt">
+          <img class="vorne" src="bilder/magazin-06-rechts.jpg" alt="Magazin Seite 12">
+          <img class="hinten" src="bilder/magazin-07-links.jpg" alt="Magazin Seite 13">
+        </div>
+        </div>
+        <div class="magazin-steuerung">
+          <button class="magazin-pfeil magazin-zurueck" aria-label="Zurückblättern">&#8592;</button>
+          <span class="mono magazin-zaehler">Doppelseite 1 / 7</span>
+          <button class="magazin-pfeil magazin-weiter" aria-label="Weiterblättern">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="magazin-seite">
+        <h3 class="werk-titel magazin-titel">[ABDRUCK<span class="punkt">.</span>]</h3>
+        <p>Entstanden ist das Magazin „Abdruck“ im Kurs „Storytelling in Text und Bild“. Inhaltlich geht es darum, wie Kunst und eigene Gedanken im Alltag zusammenspielen – und wie man darüber eine persönliche Haltung erzählt, statt nur fertige Ergebnisse zu zeigen.</p>
+        <p>Meine Stempeldrucke habe ich bewusst als persönliche Note ins Layout gesetzt. Sie brechen das glatte Digitale auf, geben den Textseiten Ruhe und Rhythmus und ziehen sich als eigenes visuelles Element durch das ganze Heft.</p>
+        <p class="mono">Tipp: Auf die rechte Seite klicken zum Weiterblättern, auf die linke zum Zurückblättern.</p>
+        <!-- Platz für ein Muster: einfach ein Bild in diesen Rahmen setzen -->
+        <img class="magazin-muster" src="bilder/druck-16.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM (Semesterprojekt, eingebettet von Vimeo) -->
+  <section id="film" class="dunkel">
+    <div class="werk-text">
+      <h2 class="werk-titel">[VOM STAUB ZUR FLAMME<span class="punkt">.</span>]</h2>
+      <p>„Vom Staub zur Flamme“ ist im Kurs „Film Video Design“ entstanden. [Hier ein bis zwei Sätze, worum es im Film geht.] Ich habe Regie geführt und die Produktion übernommen – von der Planung bis zum Dreh – und den Schnitt bis zur finalen Fassung begleitet.</p>
+    </div>
+
+    <div class="film-rahmen">
+      <iframe src="https://player.vimeo.com/video/1252471722?title=0&amp;byline=0&amp;portrait=0&amp;color=7aced7"
+              title="Vom Staub zur Flamme"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"></iframe>
+    </div>
+
+    <p class="mono film-info">Film Video Design · Regie &amp; Produktion · Schnittbegleitung</p>
+  </section>
+
+  <!-- 4. FOTOGRAFIE PROJEKTE -->
+  <section id="fotografie" class="dunkel">
+    <div class="werk-text">
+      <h2 class="werk-titel">[INNER TIME<span class="punkt">.</span>]</h2>
+      <p>Bei „Inner Time“ von Sebastian Kite geht es um das Zusammenspiel von Licht, Bewegung und Raum, das Zeit im historischen Innenhof plötzlich greifbar macht. Die Fotos sind auf unserer Exkursion zum Re.Light Festival im Thon-Dittmer-Palais in Regensburg entstanden. Besonders gepackt hat mich die Ruhe der Installation im Kontrast zum Trubel drumherum.</p>
+    </div>
+
+    <div class="foto-raster">
+      <img class="foto foto-gross"  src="bilder/foto-03.jpg" alt="Skulptur mit Leuchtröhren im Innenhof">
+      <img class="foto foto-breit"  src="bilder/foto-06.jpg" alt="Beleuchteter Innenhof mit Publikum">
+      <img class="foto foto-klein1" src="bilder/foto-01.jpg" alt="Leuchtröhren im Dunkeln">
+      <img class="foto foto-klein2" src="bilder/foto-07.jpg" alt="Leuchtröhre im orangen Nebel">
+      <img class="foto foto-unten1" src="bilder/foto-02.jpg" alt="Skulptur vor beleuchteter Fassade">
+      <img class="foto foto-unten2" src="bilder/foto-04.jpg" alt="Leuchtröhren im Rauch">
+      <img class="foto foto-unten3" src="bilder/foto-05.jpg" alt="Skulptur im Dunkeln">
+    </div>
+  </section>
+
+  <!-- 4b. MENSCH UND ARBEIT -->
+  <section id="arbeit" class="dunkel">
+    <div class="werk-text">
+      <h2 class="werk-titel">[MENSCH UND ARBEIT<span class="punkt">.</span>]</h2>
+      <p>Die Fotos begleiten die Arbeit mit Pferden beim sogenannten Schrecktraining: Die Tiere werden dabei Schritt für Schritt an ungewohnte Reize gewöhnt und „bombensicher“ gemacht. Statt gestellter Momente wollte ich die Ruhe und Aufmerksamkeit zwischen Mensch und Pferd festhalten.</p>
+    </div>
+
+    <div class="karussell">
+      <!-- Die 18 Bilder werden von script.js hier eingefügt -->
+      <div class="karussell-bilder"></div>
+      <button class="pfeil pfeil-links" aria-label="Vorheriges Bild">&#8592;</button>
+      <button class="pfeil pfeil-rechts" aria-label="Nächstes Bild">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- 5. 2D ANIMATION -->
+  <section id="animation" class="dunkel">
+    <!-- Der Film, groß und mit Ton (Start per Klick) -->
+    <video class="film" src="videos/film-01.mp4" controls preload="metadata" playsinline></video>
+
+    <div class="animation-unten">
+      <div class="animation-text">
+        <h2 class="werk-titel">[SCHATTENFLUCHT<span class="punkt">.</span>]</h2>
+        <p>Schattenflucht ist ein 54-sekündiger Film, den wir als Gruppe im Kurs 2D-Animation gemacht haben. Darin bricht ein Zauberer mithilfe seines Schattens aus dem Gefängnis aus. Die Idee dahinter: Ausgerechnet etwas Flüchtiges, scheinbar Schwereloses schafft den Ausweg.</p>
+        <p>Das Set haben wir aus einfachen Materialien gebaut – Wände und Gitterstäbe aus dem, was gerade da war – und mit der 2D-Animation der Figuren und des Schattens kombiniert. So entsteht eine Mischung aus greifbarem Bastel-Set und bewegter Fläche.</p>
+        <p>Mir war vor allem wichtig, dass man der Arbeit das gemeinsame Ausprobieren und die handgemachte Machart ansieht. Zu sehen, wie im Team aus einfachen Teilen und Skizzen nach und nach eine kleine Szene wird, hat den Prozess für mich ausgemacht.</p>
+      </div>
+
+      <div class="animation-bilder">
+        <figure class="polaroid pol-1">
+          <img src="bilder/animation-01.jpg" alt="Setbau: unbemalte Wände">
+          <figcaption>01 · Setbau</figcaption>
+        </figure>
+        <figure class="polaroid pol-2">
+          <img src="bilder/animation-02.jpg" alt="Gefängniszelle mit Figur">
+          <figcaption>02 · Die Zelle</figcaption>
+        </figure>
+        <figure class="polaroid pol-3">
+          <img src="bilder/animation-03.jpg" alt="Szene mit Figur und Kerzenlicht">
+          <figcaption>03 · Licht</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROGRAMMIERUNG -->
+  <section id="programmierung" class="dunkel">
+    <div class="spiel-oben">
+      <div class="spiel-text">
+        <h2 class="werk-titel">[PIXEL INVADERS<span class="punkt">.</span>]</h2>
+        <p>Bei Pixel Invaders trifft das Spielprinzip von Space Invaders auf die Welt von Super Mario. Ziel ist es, die Gegnerreihen von unten abzuräumen, ohne selbst getroffen zu werden.</p>
+        <p>Entstanden ist das Spiel als Fanprojekt in der Unreal Engine. Mir war wichtig, keine fertigen Assets zu verwenden, sondern wirklich alles selbst zu pixeln: Jede Wolke, jeder Busch, die Fragezeichen-Blöcke, der Hintergrund und sämtliche Sprites sind in Figma entstanden. Alles pixelgenau aufzubauen und in der Unreal Engine zu verknüpfen, hat einiges an Geduld gekostet – macht das Spiel aber komplett zu meinem eigenen Ding.</p>
+        <p class="mono">2026 · Unreal Engine · Pixel Art</p>
+      </div>
+      <video class="spiel-video" src="videos/spiel-01.mp4" controls preload="metadata" playsinline></video>
+    </div>
+
+    <!-- Laufband mit den Grafiken aus dem Spiel -->
+    <p class="mono">Grafiken aus dem Spiel</p>
+    <div class="sprite-band">
+      <div class="sprite-spur">
+          <img class="sprite" src="bilder/spiel-01.png" alt="Logo „Pixel Invaders“">
+          <img class="sprite" src="bilder/spiel-03.png" alt="Explosion">
+          <img class="sprite" src="bilder/spiel-04.png" alt="Wolke">
+          <img class="sprite" src="bilder/spiel-06.png" alt="Hammer">
+          <img class="sprite" src="bilder/spiel-07.png" alt="Gegner">
+          <img class="sprite" src="bilder/spiel-08.png" alt="Schriftzug „Victory“">
+          <img class="sprite" src="bilder/spiel-02.png" alt="Pilz">
+          <img class="sprite" src="bilder/spiel-05.png" alt="Stern">
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ILLUSTRATION: FESTIVAL-REDESIGN ROCK THE HILL -->
+  <section id="illustration" class="hell">
+    <div class="werk-text">
+      <h2 class="werk-titel">[ROCK THE HILL<span class="punkt">.</span>]</h2>
+      <p>Im Kurs „Storytelling in Text und Bild“ hatten wir die Aufgabe, uns ein Konzert oder Festival auszusuchen und dessen Design im eigenen Stil neu umzusetzen. Für mich stand sofort mein Lieblingsfestival Rock The Hill fest. Der Auftritt soll vor allem Energie, Lautstärke und dieses direkte, unkomplizierte Festivalgefühl ausstrahlen, ohne glatt zu wirken. Dafür ziehen sich der grafische Bühnen-Look, die Rasterpunkte und die Farbwelt durch Plakat, Ticket, Sticker und Bändchen (für Gäste und Crew).</p>
+    </div>
+
+    <div class="festival-mockups">
+      <figure class="festival-bild festival-gross">
+        <img class="gross-klick" src="bilder/rth-plakat-mockup.jpg" alt="Mockup: Festivalplakat Rock The Hill an einer Betonwand">
+        <figcaption class="mono">Plakat · A1</figcaption>
+      </figure>
+      <figure class="festival-bild">
+        <img class="gross-klick" src="bilder/rth-merch-mockup.jpg" alt="Mockup: Ticket, Sticker und zwei Festivalbändchen">
+        <figcaption class="mono">Ticket · Sticker · Bändchen (Gast &amp; Crew)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. FREIE KUNST: REALISTISCHE ZEICHNUNGEN -->
+  <section id="kunst" class="hell">
+    <!-- Großes Hintergrundwort (nur Deko) -->
+    <div class="hintergrund-wort" aria-hidden="true">ZEICHNEN</div>
+
+    <div class="zeichnungen">
+      <h2 class="werk-titel zeichnungen-titel">[REALISTISCHE<br>ZEICHNUNGEN<span class="punkt">.</span>]</h2>
+
+      <div class="zeichnungen-text">
+        <p>Seit ich denken kann, gehört Zeichnen für mich einfach dazu – am liebsten mit Bleistift. Was mich daran fesselt, ist der Kontrast: wie durch harte Schatten, helle Lichtkanten und unterschiedliche Oberflächen plötzlich Tiefe entsteht.</p>
+        <p>Wie lange eine Zeichnung dauert, hängt stark vom Motiv ab. Mal sind es ein paar intensive Stunden, bei detailreichen Bildern zieht es sich auch über mehrere Tage.</p>
+        <p class="mono">Tipp: Mit der Maus über eine Zeichnung fahren – die Lupe zeigt Details.</p>
+      </div>
+
+      <figure class="zeichnung z-quer-1">
+        <img src="bilder/zeichnung-01.jpg" alt="Zeichnung: Hinterhof">
+        <figcaption class="mono">Hinterhof · 2022 · Bleistift</figcaption>
+      </figure>
+      <figure class="zeichnung z-hoch-1">
+        <img src="bilder/zeichnung-02.jpg" alt="Zeichnung: Modernes Stillleben">
+        <figcaption class="mono">Modernes Stillleben · 2021 · Bleistift</figcaption>
+      </figure>
+      <figure class="zeichnung z-quer-2">
+        <img src="bilder/zeichnung-03.jpg" alt="Zeichnung: Hyundai Tucson">
+        <figcaption class="mono">Hyundai Tucson · 2023 · Bleistift</figcaption>
+      </figure>
+      <figure class="zeichnung z-quer-3">
+        <img src="bilder/zeichnung-04.jpg" alt="Zeichnung: Caspar David Friedrich × Fight Club">
+        <figcaption class="mono">Caspar David Friedrich × Fight Club · 2022 · Bleistift</figcaption>
+      </figure>
+      <figure class="zeichnung z-hoch-2">
+        <img src="bilder/zeichnung-05.jpg" alt="Zeichnung: Portrait">
+        <figcaption class="mono">Portrait · 2023 · Bleistift</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 9. FREIE KUNST: AUSSTELLUNG KONSUM -->
+  <section id="konsum" class="dunkel">
+    <div class="werk-text">
+      <h2 class="werk-titel">[KONSUM<span class="punkt">.</span>]</h2>
+      <p>In diesem Projekt geht es um Überkonsum – darum, wie Werbung, Fastfood und eine Flut aus Produkten unseren Alltag prägen. Einige Bilder sind dabei auch von „Fight Club“ inspiriert.</p>
+    </div>
+
+    <!-- Lockere "Ausstellungswand": jedes Bild hat seinen eigenen Platz, nichts wird zugeschnitten -->
+    <div class="konsum-wand">
+      <figure class="konsum-werk kw-1">
+        <img class="konsum-bild" src="bilder/konsum-01.jpg" alt="Konsum – Werk 1">
+        <figcaption class="mono">Titel folgt</figcaption>
+      </figure>
+      <figure class="konsum-werk kw-2">
+        <img class="konsum-bild" src="bilder/konsum-02.jpg" alt="Konsum – Werk 2">
+        <figcaption class="mono">Titel folgt</figcaption>
+      </figure>
+      <figure class="konsum-werk kw-3">
+        <img class="konsum-bild" src="bilder/konsum-03.jpg" alt="Konsum – Werk 3">
+        <figcaption class="mono">Titel folgt</figcaption>
+      </figure>
+      <figure class="konsum-werk kw-4">
+        <img class="konsum-bild" src="bilder/konsum-04.jpg" alt="Konsum – Werk 4">
+        <figcaption class="mono">Titel folgt</figcaption>
+      </figure>
+      <figure class="konsum-werk kw-5">
+        <img class="konsum-bild" src="bilder/konsum-05.jpg" alt="Konsum – Werk 5">
+        <figcaption class="mono">Titel folgt</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

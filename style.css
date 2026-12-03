@@ -1,0 +1,1431 @@
+/* ===== SCHRIFTEN LADEN ===== */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@700&family=Inter:wght@400&family=IBM+Plex+Mono:wght@400&display=swap");
+
+/* ===== FARBEN & SCHRIFTEN ===== */
+:root {
+  --midnight: #011451;
+  --celeste: #7aced7;
+  --scarlet: #f5010a;
+
+  --schrift-titel: "Rubik", sans-serif;
+  --schrift-text: "Inter", sans-serif;
+  --schrift-mono: "IBM Plex Mono", monospace;
+}
+
+/* ===== GRUNDEINSTELLUNGEN ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift-text);
+  line-height: 1.4;
+}
+
+header,
+section {
+  padding: 4rem 5vw;
+}
+
+/* ===== HELLE UND DUNKLE ABSCHNITTE ===== */
+.hell {
+  background-color: var(--celeste);
+  color: var(--midnight);
+}
+
+.dunkel {
+  background-color: var(--midnight);
+  color: var(--celeste);
+}
+
+/* ===== SCHRIFTEN ===== */
+.riesentitel {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 13vw, 11rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.punkt {
+  color: var(--scarlet);
+}
+
+h2,
+h3 {
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--schrift-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== BILD-PLATZHALTER ===== */
+.bild-platzhalter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  background-color: rgba(255, 255, 255, 0.1);
+  font-family: var(--schrift-mono);
+  font-size: 0.7rem;
+}
+
+/* ===== FOTOGRAFIE PROJEKTE ===== */
+body {
+  overflow-x: hidden; /* verhindert seitliches Scrollen beim Vergrößern */
+}
+
+.foto-raster {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "gross  gross  gross  gross  gross  gross  breit  breit  breit  breit  breit  breit"
+    "gross  gross  gross  gross  gross  gross  klein1 klein1 klein1 klein2 klein2 klein2"
+    "unten1 unten1 unten1 unten1 unten2 unten2 unten2 unten2 unten3 unten3 unten3 unten3";
+  gap: 1rem;
+  height: calc(100vh - 8rem); /* Raster füllt genau einen Bildschirm */
+}
+
+.foto-gross  { grid-area: gross; }
+.foto-breit  { grid-area: breit; }
+.foto-klein1 { grid-area: klein1; }
+.foto-klein2 { grid-area: klein2; }
+.foto-unten1 { grid-area: unten1; }
+.foto-unten2 { grid-area: unten2; }
+.foto-unten3 { grid-area: unten3; }
+
+.foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover; /* Bild füllt das Feld, Ränder werden abgeschnitten */
+  border-radius: 12px;
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: zoom-in;
+}
+
+/* Maus drüber: Bild wird größer */
+.foto:hover {
+  transform: scale(1.3);
+  z-index: 10;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Text unter den Bildern */
+.werk-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: end;
+  margin-bottom: 3rem; /* Titel steht jetzt über den Bildern */
+}
+
+.werk-titel {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.werk-text p {
+  max-width: 40ch;
+  margin: 0;
+}
+
+/* Handy: zwei Spalten, Bilder untereinander */
+@media (max-width: 800px) {
+  .foto-raster {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, 45vw);
+    grid-template-areas:
+      "gross  gross"
+      "breit  breit"
+      "klein1 klein2"
+      "unten1 unten2"
+      "unten3 unten3";
+    height: auto;
+  }
+
+  .werk-text {
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== SANFTES SCROLLEN (Klick im Inhaltsverzeichnis) ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== INHALTSVERZEICHNIS ===== */
+.inhaltsliste {
+  list-style: none;
+  padding: 0;
+  margin: 4rem 0 0;
+}
+
+.inhaltsliste li {
+  border-top: 2px solid var(--midnight);
+}
+
+.inhaltsliste a {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.2rem 0;
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.inhaltsliste .nummer {
+  font-family: var(--schrift-mono);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--scarlet);
+}
+
+/* Maus drüber: Schrift wird rot */
+.inhaltsliste a:hover {
+  color: var(--scarlet);
+}
+
+/* ===== MENSCH UND ARBEIT: BILD-KARUSSELL ===== */
+.karussell {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+}
+
+.karussell-bilder img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  max-width: 65%;
+  border-radius: 12px;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  transition: left 0.6s ease, transform 0.6s ease, filter 0.6s ease, opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Bild in der Mitte: groß und scharf */
+.karussell-bilder img.aktiv {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+/* Bilder links und rechts: kleiner, unscharf, angeschnitten */
+.karussell-bilder img.links,
+.karussell-bilder img.rechts {
+  transform: translate(-50%, -50%) scale(0.7);
+  filter: blur(6px);
+  opacity: 0.5;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.karussell-bilder img.links  { left: 5%; }
+.karussell-bilder img.rechts { left: 95%; }
+
+/* Alle anderen warten unsichtbar außerhalb */
+.karussell-bilder img.weg-links  { left: -30%; }
+.karussell-bilder img.weg-rechts { left: 130%; }
+
+/* Pfeile */
+.pfeil {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--celeste);
+  background-color: var(--midnight);
+  color: var(--celeste);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.pfeil:hover {
+  background-color: var(--celeste);
+  color: var(--midnight);
+}
+
+.pfeil-links  { left: 1rem; }
+.pfeil-rechts { right: 1rem; }
+
+@media (max-width: 800px) {
+  .karussell {
+    height: 55vh;
+  }
+
+  .karussell-bilder img {
+    max-width: 80%;
+  }
+}
+
+/* ===== 2D ANIMATION ===== */
+.film {
+  display: block;
+  width: 100%;
+  max-height: 85vh;
+  border-radius: 12px;
+  background-color: #000;
+}
+
+/* Unter dem Film: Text links, drei Bilder rechts */
+.animation-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); /* langer Titel darf überstehen */
+  gap: 4vw;
+  margin-top: 5rem;
+  padding-bottom: 4rem;
+}
+
+.animation-text .werk-titel {
+  margin-bottom: 2rem;
+}
+
+.animation-text p {
+  max-width: 55ch;
+  margin: 0 0 1rem;
+}
+
+/* Polaroid-Collage: wie Fotos vom Set, mit Klebeband an die Wand geheftet */
+.animation-bilder {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  justify-self: end;
+  min-height: clamp(600px, 55vw, 1050px);
+  margin-top: clamp(5rem, 9vw, 11rem); /* startet unter dem langen Titel */
+}
+
+.polaroid {
+  position: absolute;
+  margin: 0;
+  padding: 0.45rem 0.45rem 0; /* schmalerer weißer Rand */
+  background-color: #f4f1ea;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  cursor: pointer;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.polaroid figcaption {
+  padding: 0.6rem 0.2rem 0.7rem;
+  font-family: var(--schrift-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--midnight);
+}
+
+/* Klebestreifen oben auf jedem Foto */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 28px;
+  background-color: rgba(122, 206, 215, 0.75);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+/* Position und Drehung der drei Fotos */
+.pol-1 { width: 47%; top: 0;   left: 2%;   transform: rotate(-5deg); z-index: 1; }
+.pol-2 { width: 45%; top: 5%;  right: 0;   transform: rotate(4deg);  z-index: 2; }
+/* Bild 3 ragt nach links unten in die freie Fläche unter dem Text */
+.pol-3 { width: 72%; top: 50%; left: -40%; transform: rotate(-2deg); z-index: 3; }
+
+.pol-1 img,
+.pol-2 img { aspect-ratio: 3 / 4; }
+.pol-3 img { aspect-ratio: 4 / 3; }
+
+/* Maus drüber: Foto richtet sich auf, kommt nach vorne und wird größer */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.12);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+@media (max-width: 800px) {
+  .animation-unten {
+    grid-template-columns: 1fr;
+  }
+
+  .animation-bilder {
+    min-height: 120vw;
+    margin-top: 2rem;
+  }
+
+  .pol-3 {
+    left: 10%;
+    width: 80%;
+  }
+}
+
+/* ===== FREIE KUNST: REALISTISCHE ZEICHNUNGEN ===== */
+#kunst {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Riesiges Umriss-Wort im Hintergrund */
+.hintergrund-wort {
+  position: absolute;
+  top: 35%;
+  left: -2vw;
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 22vw;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--midnight);
+  opacity: 0.15;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.zeichnungen {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-areas:
+    "titel titel titel titel titel titel titel . h1 h1 h1 h1"
+    "text  text  text  text  text  .     .     . h1 h1 h1 h1"
+    "q1    q1    q1    q1    q1    q1    q1    . h1 h1 h1 h1"
+    "h2    h2    h2    h2    .     q2    q2    q2 q2 q2 q2 q2"
+    ".     .     q3    q3    q3    q3    q3    q3 q3 q3 .  .";
+  gap: 2rem;
+  align-items: start;
+}
+
+.zeichnungen-titel { grid-area: titel; }
+.zeichnungen-text  { grid-area: text; }
+.z-quer-1 { grid-area: q1; }
+.z-hoch-1 { grid-area: h1; }
+.z-quer-2 { grid-area: q2; margin-top: 6rem; }  /* versetzt nach unten */
+.z-hoch-2 { grid-area: h2; margin-top: -6rem; } /* versetzt nach oben */
+.z-quer-3 { grid-area: q3; margin-top: 4rem; }
+
+.zeichnungen-text p {
+  max-width: 45ch;
+}
+
+.zeichnung {
+  position: relative;
+  margin: 0;
+  cursor: none; /* die Lupe ersetzt den Mauszeiger */
+}
+
+.zeichnung img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 25px 50px rgba(1, 20, 81, 0.35);
+}
+
+.zeichnung figcaption {
+  margin-top: 0.8rem;
+}
+
+/* Die Lupe (wird von script.js gesteuert) */
+.lupe {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 3px solid var(--midnight);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background-repeat: no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+}
+
+/* ===== FREIE KUNST: KONSUM (anderes Raster als Inner Time) ===== */
+.konsum-raster-alt {
+  grid-template-areas:
+    "k1 k1 k1 k1 k2 k2 k2 k2 k2 k3 k3 k3"
+    "k1 k1 k1 k1 k4 k4 k5 k5 k5 k3 k3 k3"
+    "k6 k6 k6 k6 k4 k4 k5 k5 k5 k3 k3 k3";
+}
+
+.k1 { grid-area: k1; }
+.k2 { grid-area: k2; }
+.k3 { grid-area: k3; }
+.k4 { grid-area: k4; }
+.k5 { grid-area: k5; }
+.k6 { grid-area: k6; }
+
+/* ===== EFFEKT: BEIM SCROLLEN EINBLENDEN ===== */
+.einblenden {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.einblenden.sichtbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+  .zeichnungen {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "titel titel"
+      "text  text"
+      "q1    q1"
+      "h1    h2"
+      "q2    q2"
+      "q3    q3";
+  }
+
+  .z-hoch-2,
+  .z-quer-2,
+  .z-quer-3 {
+    margin-top: 0;
+  }
+
+  .konsum-raster {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 45vw);
+    grid-template-areas:
+      "k1 k3"
+      "k2 k2"
+      "k4 k5"
+      "k6 k6";
+    height: auto;
+  }
+}
+
+/* ===== STEMPELDRUCK ===== */
+#stempeldruck {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+/* Laufendes Band mit deinem Muster (bewegt sich langsam nach links) */
+.muster-band {
+  height: 90px;
+  margin: 0 -5vw 5rem;
+  background-image: url("bilder/druck-02.jpg");
+  background-size: auto 180px;
+  background-position: 0 center;
+  animation: band-laufen 40s linear infinite;
+}
+
+@keyframes band-laufen {
+  from { background-position: 0 center; }
+  to   { background-position: -2000px center; }
+}
+
+.stempel-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+
+.stempel-intro .werk-titel {
+  margin-bottom: 2rem;
+}
+
+.stempel-intro p {
+  max-width: 50ch;
+}
+
+.stempel-werkzeug {
+  margin: 0;
+}
+
+.stempel-werkzeug img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  transform: rotate(3deg);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.stempel-werkzeug figcaption {
+  margin-top: 1.2rem;
+}
+
+.stempel-hinweis {
+  margin-bottom: 1.5rem;
+}
+
+/* Wand mit allen Drucken */
+.druck-wand {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem 1.5rem;
+  padding: 1rem 0 5rem;
+}
+
+.druck {
+  --dreh: 0deg;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  cursor: zoom-in;
+  /* Startzustand für den Stempel-Effekt: groß, unsichtbar */
+  opacity: 0;
+  transform: scale(1.6) rotate(var(--dreh));
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.25s ease, box-shadow 0.3s ease;
+}
+
+/* Jeder Druck leicht anders gedreht – wie von Hand hingelegt */
+.druck:nth-child(4n + 1) { --dreh: -3deg; }
+.druck:nth-child(4n + 2) { --dreh: 2deg; }
+.druck:nth-child(4n + 3) { --dreh: -1deg; }
+.druck:nth-child(4n + 4) { --dreh: 3deg; }
+
+/* Endzustand: "gestempelt" */
+.druck.gestempelt {
+  opacity: 1;
+  transform: scale(1) rotate(var(--dreh));
+}
+
+/* Maus drüber: Druck richtet sich auf und kommt nach vorne */
+.druck.gestempelt:hover {
+  transform: scale(1.25) rotate(0deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+  position: relative;
+  z-index: 10;
+}
+
+/* Großansicht beim Klick */
+.grossansicht {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(1, 20, 81, 0.92);
+  cursor: zoom-out;
+}
+
+.grossansicht img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 800px) {
+  .stempel-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .druck-wand {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== TITELSEITE: PORTFOLIO IM STEMPEL-STIL ===== */
+.titelseite {
+  min-height: 70vh; /* kleinerer Bereich */
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stempel-titel {
+  /* Dein Stempelmuster als dunkelblaue "Tinte" in den Buchstaben */
+  background-image:
+    url("bilder/stempel-tinte.png"),
+    linear-gradient(rgba(1, 20, 81, 0.55), rgba(1, 20, 81, 0.55));
+  background-size: 45%, 100%;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Unregelmäßige Kanten wie beim echten Stempeln */
+  filter: url(#stempel-filter);
+  transform: rotate(-2deg);
+  font-size: clamp(3.5rem, 14vw, 13rem);
+}
+
+/* ===== STERNEN-TEXTUR AUF DEN DUNKLEN FLÄCHEN ===== */
+/* ===== HINTERGRUND: GANZ LEICHTE STEMPELABDRÜCKE ===== */
+/* Vereinzelte, kaum sichtbare Abdrücke deines Stempels – wie Spuren auf dem Papier */
+.dunkel {
+  background-color: var(--midnight);
+  background-image: url("bilder/stempel-hintergrund-dunkel.png");
+  background-size: 1600px;
+  background-attachment: fixed; /* Abdrücke bleiben stehen, Inhalt scrollt darüber */
+}
+
+.hell {
+  background-image: url("bilder/stempel-hintergrund-hell.png");
+  background-size: 1600px;
+  background-attachment: fixed;
+}
+
+/* ===== PROGRAMMIERUNG: PIXEL INVADERS ===== */
+.spiel-oben {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4vw;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.spiel-text .werk-titel {
+  margin-bottom: 2rem;
+}
+
+.spiel-text p {
+  max-width: 45ch;
+}
+
+.spiel-video {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background-color: #000;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Laufband: die Grafiken wandern endlos von rechts nach links */
+.sprite-band {
+  overflow: hidden;
+  margin: 1rem -5vw 2rem;
+  padding: 2rem 0;
+  border-top: 2px solid var(--celeste);
+  border-bottom: 2px solid var(--celeste);
+}
+
+.sprite-spur {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: max-content;
+  animation: sprites-laufen 30s linear infinite;
+}
+
+/* Maus aufs Band: alles hält an */
+.sprite-band:hover .sprite-spur {
+  animation-play-state: paused;
+}
+
+@keyframes sprites-laufen {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* -50 %, weil die Bilder doppelt drin sind */
+}
+
+.sprite {
+  height: 90px;
+  width: auto;
+  image-rendering: pixelated; /* Pixel bleiben scharf */
+  transition: transform 0.2s ease;
+}
+
+/* Maus auf eine Grafik: sie hüpft */
+.sprite:hover {
+  animation: huepfen 0.5s ease;
+}
+
+@keyframes huepfen {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-25px); }
+  70%      { transform: translateY(0); }
+  85%      { transform: translateY(-8px); }
+}
+
+/* ===== ILLUSTRATION: ROCK THE HILL ===== */
+.festival-mockups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.festival-bild {
+  margin: 0;
+}
+
+.festival-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px rgba(1, 20, 81, 0.35);
+  cursor: zoom-in;
+  transition: transform 0.4s ease;
+}
+
+.festival-bild img:hover {
+  transform: scale(1.02);
+}
+
+.festival-bild figcaption {
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .festival-mockups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .spiel-oben {
+    grid-template-columns: 1fr;
+  }
+
+  .sprite {
+    height: 60px;
+  }
+}
+
+/* ===== MEHR ABSTAND ZWISCHEN SCHATTENFLUCHT UND PIXEL INVADERS ===== */
+#programmierung {
+  padding-top: 10rem;
+}
+
+/* ===== STEMPELDRUCK: BLÄTTERBARES MAGAZIN ===== */
+.magazin {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: center;
+  padding: 4rem 0 6rem;
+}
+
+/* Das Buch: links und rechts je eine Seite (A4-Format) */
+.buch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2706 / 1914;
+  perspective: 2600px;
+  cursor: pointer;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.fest,
+.blatt {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.fest-links  { left: 0; }
+.fest-rechts { left: 50%; }
+
+/* Ein Blatt hat eine Vorderseite (rechts) und eine Rückseite (links nach dem Umblättern) */
+.blatt {
+  left: 50%;
+  transform-origin: left center; /* dreht sich am Buchrücken */
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.blatt.umgeblaettert {
+  transform: rotateY(-180deg);
+}
+
+.blatt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.blatt .hinten {
+  transform: rotateY(180deg);
+}
+
+/* Leichter Schatten in der Buchmitte, wie bei einem echten Magazin */
+.buch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 46%;
+  width: 8%;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.18) 50%, transparent);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.magazin-steuerung {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.magazin-pfeil {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--celeste);
+  background-color: transparent;
+  color: var(--celeste);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.magazin-pfeil:hover:not(:disabled) {
+  background-color: var(--celeste);
+  color: var(--midnight);
+}
+
+.magazin-pfeil:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Rechte Spalte: Text und Platz für ein Muster */
+.magazin-titel {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.magazin-seite p {
+  max-width: 40ch;
+}
+
+.magazin-muster {
+  display: block;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  transform: rotate(4deg);
+  /* Schatten folgt der Form des freigestellten Drucks */
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 900px) {
+  .magazin {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Begrüßung: Wörter werden nacheinander "aufgestempelt" */
+.begruessung span {
+  display: inline-block;
+}
+
+.begruessung > span {
+  opacity: 0;
+  transform: scale(1.8) rotate(-6deg);
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.25s ease;
+}
+
+.begruessung.gestempelt > span {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.begruessung > span:nth-of-type(2) { transition-delay: 0.25s; }
+.begruessung > span:nth-of-type(3) { transition-delay: 0.45s; }
+.begruessung > span:nth-of-type(4) { transition-delay: 0.65s; }
+
+
+
+/* ===== TITELSEITE: BLENDE BEIM SCROLLEN ===== */
+/* Der Titel bleibt stehen, der Rest der Seite schiebt sich darüber */
+.titelseite {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Wird von script.js beim Scrollen gesteuert */
+.titelseite .stempel-titel,
+.scroll-hinweis {
+  will-change: opacity, transform;
+}
+
+.scroll-hinweis {
+  position: absolute;
+  bottom: 2rem;
+  margin: 0;
+  animation: hinweis-wippen 1.6s ease-in-out infinite;
+}
+
+@keyframes hinweis-wippen {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ===== ÜBER MICH (NEU) ===== */
+#ueber-mich {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 6vw;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* Großes Porträt mit Stempel-Abdruck dahinter */
+.portrait {
+  position: relative;
+  margin: 0;
+  max-width: 520px;
+  justify-self: end;
+  width: 100%;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("bilder/stempel-tinte-hell.png");
+  background-size: 140%;
+  background-position: center;
+  border-radius: 14px;
+  transform: translate(-30px, 30px) rotate(-4deg);
+  opacity: 0.6;
+  transition: transform 0.6s ease;
+}
+
+.portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  transform: rotate(2deg);
+  transition: transform 0.6s ease;
+}
+
+.portrait:hover img     { transform: rotate(0deg) scale(1.02); }
+.portrait:hover::before { transform: translate(-45px, 42px) rotate(-7deg); }
+
+/* Rechte Seite */
+.ueber-inhalt .begruessung {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  margin: 0 0 2rem;
+}
+
+.ueber-kurztext {
+  font-size: 1.15rem;
+  max-width: 34ch;
+  margin: 0 0 3rem;
+}
+
+/* Infos als 2 × 2-Raster mit Trennlinie */
+.info-raster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2rem 3rem;
+  max-width: 640px;
+}
+
+.info-block {
+  display: block;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(122, 206, 215, 0.4);
+}
+
+.info-nr {
+  font-family: var(--schrift-mono);
+  font-size: 0.7rem;
+  color: var(--scarlet);
+}
+
+.info-block h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.info-block p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  #ueber-mich {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    justify-self: center;
+    max-width: 360px;
+  }
+}
+
+/* ===== MEHR ABSTAND ZWISCHEN DEN PROJEKTEN ===== */
+#fotografie,
+#arbeit,
+#animation,
+#illustration,
+#kunst,
+#konsum {
+  padding-top: 9rem;
+  padding-bottom: 9rem;
+}
+
+#programmierung {
+  padding-top: 11rem;
+  padding-bottom: 9rem;
+}
+
+/* Kleiner Abstand zwischen zwei Absätzen in einer Spalte */
+.abstand-oben {
+  margin-top: 1.4rem !important;
+}
+
+/* ===== ÜBER MICH: SKILLS MIT APP-ICONS ===== */
+.info-breit {
+  grid-column: 1 / -1; /* geht über beide Spalten */
+}
+
+.info-block a {
+  text-decoration: underline;
+  text-decoration-color: rgba(122, 206, 215, 0.4);
+  text-underline-offset: 3px;
+}
+
+.info-block a:hover {
+  color: #fff;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 1.2rem 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.skill-icon,
+.skill-ersatz {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  transition: transform 0.3s ease;
+}
+
+.skill-icon {
+  object-fit: contain;
+}
+
+/* Ersatz, solange noch kein Icon-Bild im Ordner liegt */
+.skill-ersatz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--celeste);
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--celeste);
+}
+
+.skill:hover .skill-icon,
+.skill:hover .skill-ersatz {
+  transform: translateY(-4px);
+}
+
+.skill-name {
+  font-family: var(--schrift-mono);
+  font-size: 0.62rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ===== KONSUM: LOCKERE AUSSTELLUNGSWAND ===== */
+.konsum-wand {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 2rem;
+  row-gap: 0;
+  align-items: start;
+  margin-top: 4rem;
+}
+
+.konsum-werk {
+  margin: 0;
+}
+
+.konsum-werk figcaption {
+  margin-top: 0.9rem;
+}
+
+.konsum-bild {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  cursor: zoom-in;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Jedes Werk hat seinen Platz, seine Höhe und eine leichte Drehung */
+.kw-1 { grid-column: 1 / 5;   grid-row: 1; margin-top: 0;     --dreh: -2deg; }
+.kw-2 { grid-column: 6 / 9;   grid-row: 1; margin-top: 7rem;  --dreh: 1.5deg; }
+.kw-3 { grid-column: 10 / 13; grid-row: 1; margin-top: -1rem; --dreh: -1deg; }
+.kw-4 { grid-column: 2 / 5;   grid-row: 2; margin-top: 6rem;  --dreh: 2deg; }
+.kw-5 { grid-column: 7 / 10;  grid-row: 2; margin-top: 2rem;  --dreh: -1.5deg; }
+
+.konsum-werk .konsum-bild {
+  transform: rotate(var(--dreh));
+}
+
+.konsum-werk:hover .konsum-bild {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* ===== HANDY: ALLES UNTEREINANDER UND GUT LESBAR ===== */
+@media (max-width: 800px) {
+  header,
+  section {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  #fotografie, #arbeit, #animation, #programmierung,
+  #illustration, #kunst, #konsum {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .info-raster {
+    grid-template-columns: 1fr;
+  }
+
+  .werk-text {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .karussell .pfeil {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .hintergrund-wort {
+    display: none;
+  }
+
+  /* Konsum: zwei versetzte Spalten */
+  .konsum-wand {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .kw-1 { grid-column: 1 / 3; grid-row: 1; margin-top: 0; }
+  .kw-2 { grid-column: 1;     grid-row: 2; margin-top: 2.5rem; }
+  .kw-3 { grid-column: 2;     grid-row: 2; margin-top: 5rem; }
+  .kw-4 { grid-column: 1;     grid-row: 3; margin-top: 2.5rem; }
+  .kw-5 { grid-column: 2;     grid-row: 3; margin-top: 5rem; }
+
+  .zeichnung {
+    cursor: auto;
+  }
+
+  .lupe {
+    display: none; /* Handys haben keine Maus */
+  }
+}
+
+/* ===== HANDY: LANGE TITEL UND POLAROIDS ===== */
+html,
+body {
+  overflow-x: clip; /* nichts ragt seitlich heraus, "sticky" funktioniert trotzdem */
+}
+
+@media (max-width: 800px) {
+  .werk-titel,
+  .riesentitel {
+    font-size: clamp(1.7rem, 7.6vw, 3.5rem); /* auch "SCHATTENFLUCHT" passt in eine Zeile */
+  }
+
+  .stempel-titel {
+    font-size: 15vw;
+  }
+
+  .animation-unten {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pol-1 { width: 50%; left: 0; }
+  .pol-2 { width: 46%; right: 2%; }
+  .pol-3 { width: 70%; left: 12%; top: 56%; }
+
+  .animation-bilder {
+    min-height: 140vw;
+  }
+}
+
+/* ===== EINHEITLICHES RASTER FÜR TITEL + BESCHREIBUNG ===== */
+/* 12 Spalten: Titel links (Spalte 1–7), Text rechts (Spalte 8–12) bis zum Seitenrand.
+   Text und Titel enden unten auf derselben Linie. */
+.werk-text {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2rem;
+  align-items: end;
+}
+
+.werk-text .werk-titel {
+  grid-column: 1 / 8;
+}
+
+.werk-text p {
+  grid-column: 8 / 13;
+  max-width: none;
+  margin: 0 0 0.4em; /* schließt mit der Grundlinie des Titels ab */
+}
+
+@media (max-width: 800px) {
+  .werk-text .werk-titel,
+  .werk-text p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== FILM (VIMEO) ===== */
+#film {
+  padding-top: 9rem;
+  padding-bottom: 9rem;
+}
+
+/* Hält das Video im 16:9-Format, egal wie breit der Bildschirm ist */
+.film-rahmen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.film-rahmen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.film-info {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 800px) {
+  #film {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* ===== STEMPEL-CURSOR: KLICK HINTERLÄSST EINEN ABDRUCK ===== */
+.klick-stempel {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px; /* Mitte des Stempels = Mausposition */
+  background-color: var(--scarlet);
+  /* Dein echtes Stempelmuster als Form */
+  -webkit-mask-image: url("bilder/stempel-tinte.png");
+  mask-image: url("bilder/stempel-tinte.png");
+  -webkit-mask-size: 260px;
+  mask-size: 260px;
+  border-radius: 6px;
+  pointer-events: none; /* blockiert keine Klicks */
+  z-index: 200;
+  animation: stempel-druecken 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) forwards,
+             stempel-verblassen 0.5s ease 1s forwards; /* nach 1 s verblassen, nach 1,5 s weg */
+}
+
+@keyframes stempel-druecken {
+  from { transform: scale(1.9) rotate(var(--dreh)); opacity: 0; }
+  to   { transform: scale(1) rotate(var(--dreh));   opacity: 0.9; }
+}
+
+@keyframes stempel-verblassen {
+  to { opacity: 0; }
+}
+
+/* ===== SKILLS: EINHEITLICHE ICON-KACHELN ===== */
+.skill-icon,
+.skill-ersatz {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px; /* gleiche Rundung wie die Icon-Kacheln */
+}
+
+/* Ersatz-Kachel (z. B. Microsoft 365) im gleichen Stil wie die anderen */
+.skill-ersatz {
+  border: none;
+  background-color: #f4f1ea;
+  color: var(--midnight);
+}
