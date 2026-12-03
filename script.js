@@ -280,7 +280,9 @@ document.querySelectorAll(".skill-icon").forEach((icon) => {
 const stempelFarben = ["#f5010a", "#7aced7", "#011451"];
 
 document.addEventListener("click", (event) => {
-  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung")) return; // auf den Zeichnungen (Lupe) kein Stempel
+  // Kein Stempel auf: Links, Buttons, Videos, Magazin, Drucken, Inner-Time-Fotos, Polaroids,
+  // Zeichnungen (Lupe), Spielgrafiken und allen Bildern, die sich groß öffnen
+  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung, .foto, .polaroid, .sprite-band, .portrait")) return;
 
   const abdruck = document.createElement("div");
   abdruck.className = "klick-stempel";
@@ -298,4 +300,26 @@ document.addEventListener("click", (event) => {
 
   document.body.appendChild(abdruck);
   setTimeout(() => abdruck.remove(), 1600); // nach dem Verblassen entfernen
+});
+
+
+// ===== INNER TIME: KLICK AUF EIN FOTO ÖFFNET ES GROSS, NÄCHSTER KLICK SCHLIESST =====
+document.querySelectorAll(".foto").forEach((bild) => {
+  bild.addEventListener("click", () => {
+    const ansicht = document.createElement("div");
+    ansicht.className = "grossansicht";
+    ansicht.innerHTML = '<img src="' + bild.src + '" alt="' + bild.alt + '">';
+    ansicht.addEventListener("click", () => ansicht.remove());
+    document.body.appendChild(ansicht);
+  });
+});
+
+// ===== PIXEL INVADERS: GRAFIK HÜPFT BEIM ANTIPPEN (AUCH AM HANDY), BAND LÄUFT WEITER =====
+document.querySelector(".sprite-spur")?.addEventListener("click", (event) => {
+  const grafik = event.target.closest(".sprite");
+  if (!grafik) return;
+  grafik.classList.remove("huepft");
+  void grafik.offsetWidth; // Animation neu starten, auch bei mehrmaligem Tippen
+  grafik.classList.add("huepft");
+  grafik.addEventListener("animationend", () => grafik.classList.remove("huepft"), { once: true });
 });

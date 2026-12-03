@@ -750,9 +750,11 @@ html {
   animation: sprites-laufen 30s linear infinite;
 }
 
-/* Maus aufs Band: alles hält an */
-.sprite-band:hover .sprite-spur {
-  animation-play-state: paused;
+/* Maus aufs Band: alles hält an – nur am Computer mit Maus, nicht am Handy */
+@media (hover: hover) {
+  .sprite-band:hover .sprite-spur {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes sprites-laufen {
@@ -767,8 +769,14 @@ html {
   transition: transform 0.2s ease;
 }
 
-/* Maus auf eine Grafik: sie hüpft */
-.sprite:hover {
+/* Maus auf eine Grafik (Computer) oder Antippen (Handy): sie hüpft */
+@media (hover: hover) {
+  .sprite:hover {
+    animation: huepfen 0.5s ease;
+  }
+}
+
+.sprite.huepft {
   animation: huepfen 0.5s ease;
 }
 
@@ -1331,7 +1339,7 @@ body {
 .werk-text {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 2rem;
-  align-items: end;
+  align-items: last baseline; /* letzte Textzeile und Titel stehen auf einer Linie */
 }
 
 .werk-text .werk-titel {
@@ -1341,7 +1349,7 @@ body {
 .werk-text p {
   grid-column: 8 / 13;
   max-width: none;
-  margin: 0 0 0.4em; /* schließt mit der Grundlinie des Titels ab */
+  margin: 0;
 }
 
 @media (max-width: 800px) {
@@ -1428,4 +1436,36 @@ body {
   border: none;
   background-color: #f4f1ea;
   color: var(--midnight);
+}
+
+/* ===== PORTRÄT: UNTEN MINIMAL ANGESCHNITTEN ===== */
+.portrait img {
+  aspect-ratio: 880 / 1030; /* schneidet unten ca. 6 % ab */
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ===== MAGAZIN: DRUCK MITTIG UNTER DEM TEXT ===== */
+.magazin-seite {
+  max-width: 40ch;
+}
+
+.magazin-seite p {
+  max-width: none;
+}
+
+.magazin-muster {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 900px) {
+  .magazin-seite {
+    max-width: none;
+  }
+}
+
+/* ===== INNER TIME: KLICK ÖFFNET DAS BILD GROSS ===== */
+.foto {
+  cursor: zoom-in;
 }
