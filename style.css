@@ -1376,7 +1376,8 @@ body {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
 }
 
-.film-rahmen iframe {
+.film-rahmen iframe,
+.film-rahmen video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1468,4 +1469,13 @@ body {
 /* ===== INNER TIME: KLICK ÖFFNET DAS BILD GROSS ===== */
 .foto {
   cursor: zoom-in;
+}
+
+/* ===== VOM STAUB ZUR FLAMME: TEXT OBEN BÜNDIG MIT DER ZWEIZEILIGEN ÜBERSCHRIFT ===== */
+#film .werk-text {
+  align-items: start;
+}
+
+#film .werk-text p {
+  padding-top: 0.9rem; /* Oberkante Text = Oberkante der Großbuchstaben */
 }

@@ -282,7 +282,7 @@ const stempelFarben = ["#f5010a", "#7aced7", "#011451"];
 document.addEventListener("click", (event) => {
   // Kein Stempel auf: Links, Buttons, Videos, Magazin, Drucken, Inner-Time-Fotos, Polaroids,
   // Zeichnungen (Lupe), Spielgrafiken und allen Bildern, die sich groß öffnen
-  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung, .foto, .polaroid, .sprite-band, .portrait")) return;
+  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung, .foto, .polaroid, .sprite-band, .portrait, .skill, .stempel-werkzeug, .magazin-muster")) return;
 
   const abdruck = document.createElement("div");
   abdruck.className = "klick-stempel";
