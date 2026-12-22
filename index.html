@@ -11,6 +11,38 @@
 </head>
 <body>
 
+  <!-- NAVIGATION: Leiste oben + runder Menü-Button (FAB) -->
+  <nav class="leiste" aria-label="Hauptnavigation">
+    <a class="leiste-name" href="#start">Eva-Maria Ford<span class="punkt">.</span></a>
+    <div class="leiste-links">
+      <a href="#stempeldruck">Stempeldruck</a>
+      <a href="#film">Film</a>
+      <a href="#fotografie">Fotografie</a>
+      <a href="#animation">Stop Motion</a>
+      <a href="#programmierung">Programmierung</a>
+      <a href="#illustration">Illustration</a>
+      <a href="#kunst">Kunst</a>
+      <a href="#ueber-mich">Über mich</a>
+    </div>
+  </nav>
+  <button class="fab" aria-label="Menü öffnen" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+  <div class="menue" hidden>
+    <ol>
+      <li><a href="#start"><span class="mono">[01]</span>Home</a></li>
+      <li><a href="#stempeldruck"><span class="mono">[02]</span>Stempeldruck</a></li>
+      <li><a href="#film"><span class="mono">[03]</span>Film</a></li>
+      <li><a href="#fotografie"><span class="mono">[04]</span>Fotografie</a></li>
+      <li><a href="#animation"><span class="mono">[05]</span>Stop Motion</a></li>
+      <li><a href="#programmierung"><span class="mono">[06]</span>Programmierung</a></li>
+      <li><a href="#illustration"><span class="mono">[07]</span>Illustration</a></li>
+      <li><a href="#kunst"><span class="mono">[08]</span>Kunst</a></li>
+      <li><a href="#ueber-mich"><span class="mono">[09]</span>Über mich</a></li>
+    </ol>
+    <p class="mono menue-fuss">Medientechnik · Bayern, Deutschland</p>
+  </div>
+
   <!-- Unsichtbarer Filter: macht die Buchstabenkanten unregelmäßig wie bei einem Stempel -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="stempel-filter">
@@ -54,56 +86,43 @@
           <h3>SKILLS</h3>
           <div class="skills">
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/photoshop.png" alt="" data-kurz="Ps">
-            <span class="skill-name">Adobe Photoshop</span>
+            <img class="skill-icon" src="bilder/icons/photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop" data-kurz="Ps">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/illustrator.png" alt="" data-kurz="Ai">
-            <span class="skill-name">Adobe Illustrator</span>
+            <img class="skill-icon" src="bilder/icons/illustrator.png" alt="Adobe Illustrator" title="Adobe Illustrator" data-kurz="Ai">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/indesign.png" alt="" data-kurz="Id">
-            <span class="skill-name">Adobe InDesign</span>
+            <img class="skill-icon" src="bilder/icons/indesign.png" alt="Adobe InDesign" title="Adobe InDesign" data-kurz="Id">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/premiere.png" alt="" data-kurz="Pr">
-            <span class="skill-name">Adobe Premiere Pro</span>
+            <img class="skill-icon" src="bilder/icons/premiere.png" alt="Adobe Premiere Pro" title="Adobe Premiere Pro" data-kurz="Pr">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/audition.png" alt="" data-kurz="Au">
-            <span class="skill-name">Adobe Audition</span>
+            <img class="skill-icon" src="bilder/icons/audition.png" alt="Adobe Audition" title="Adobe Audition" data-kurz="Au">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/figma.png" alt="" data-kurz="Fg">
-            <span class="skill-name">Figma</span>
+            <img class="skill-icon" src="bilder/icons/figma.png" alt="Figma" title="Figma" data-kurz="Fg">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/unreal.png" alt="" data-kurz="UE">
-            <span class="skill-name">Unreal Engine</span>
+            <img class="skill-icon" src="bilder/icons/unreal.png" alt="Unreal Engine" title="Unreal Engine" data-kurz="UE">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/vscode.png" alt="" data-kurz="VS">
-            <span class="skill-name">Visual Studio Code</span>
+            <img class="skill-icon" src="bilder/icons/vscode.png" alt="Visual Studio Code" title="Visual Studio Code" data-kurz="VS">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/davinci.png" alt="" data-kurz="DR">
-            <span class="skill-name">DaVinci Resolve</span>
+            <img class="skill-icon" src="bilder/icons/davinci.png" alt="DaVinci Resolve" title="DaVinci Resolve" data-kurz="DR">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/protools.png" alt="" data-kurz="PT">
-            <span class="skill-name">Pro Tools</span>
+            <img class="skill-icon" src="bilder/icons/protools.png" alt="Pro Tools" title="Pro Tools" data-kurz="PT">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/reaper.png" alt="" data-kurz="Rp">
-            <span class="skill-name">Reaper</span>
+            <img class="skill-icon" src="bilder/icons/reaper.png" alt="Reaper" title="Reaper" data-kurz="Rp">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/touchdesigner.png" alt="" data-kurz="TD">
-            <span class="skill-name">TouchDesigner</span>
+            <img class="skill-icon" src="bilder/icons/touchdesigner.png" alt="TouchDesigner" title="TouchDesigner" data-kurz="TD">
           </div>
           <div class="skill">
-            <img class="skill-icon" src="bilder/icons/microsoft365.png" alt="" data-kurz="365">
-            <span class="skill-name">Microsoft 365 (Word, Excel …)</span>
+            <img class="skill-icon" src="bilder/icons/microsoft365.png" alt="Microsoft 365 (Word, Excel …)" title="Microsoft 365 (Word, Excel …)" data-kurz="365">
           </div>
           </div>
         </div>
@@ -111,19 +130,6 @@
     </div>
   </section>
 
-  <!-- 3. INHALT -->
-  <section id="inhalt" class="hell">
-    <h2 class="riesentitel">[INHALT<span class="punkt">.</span>]</h2>
-    <ol class="inhaltsliste">
-      <li><a href="#stempeldruck"><span class="nummer">01</span>STEMPELDRUCK</a></li>
-      <li><a href="#film"><span class="nummer">02</span>FILM</a></li>
-      <li><a href="#fotografie"><span class="nummer">03</span>FOTOGRAFIE PROJEKTE</a></li>
-      <li><a href="#animation"><span class="nummer">04</span>STOP MOTION</a></li>
-      <li><a href="#programmierung"><span class="nummer">05</span>PROGRAMMIERUNG</a></li>
-      <li><a href="#illustration"><span class="nummer">06</span>ILLUSTRATION</a></li>
-      <li><a href="#kunst"><span class="nummer">07</span>FREIE KUNST</a></li>
-    </ol>
-  </section>
 
   <!-- 3b. STEMPELDRUCK -->
   <section id="stempeldruck" class="dunkel">
@@ -219,7 +225,7 @@
     </div>
 
     <div class="film-rahmen">
-      <video src="videos/film-02.mp4" controls preload="metadata" playsinline></video>
+      <video src="videos/film-02.mp4" controls muted loop playsinline preload="metadata" data-auto></video>
     </div>
 
     <p class="mono film-info">Film Video Design · Regie &amp; Produktion · Schnittbegleitung</p>
@@ -261,7 +267,7 @@
   <!-- 5. STOP MOTION -->
   <section id="animation" class="dunkel">
     <!-- Der Film, groß und mit Ton (Start per Klick) -->
-    <video class="film" src="videos/film-01.mp4" controls preload="metadata" playsinline></video>
+    <video class="film" src="videos/film-01.mp4" controls muted loop playsinline preload="metadata" data-auto></video>
 
     <div class="animation-unten">
       <div class="animation-text">
@@ -297,7 +303,7 @@
         <p>Entstanden ist das Spiel als Fanprojekt in der Unreal Engine. Mir war wichtig, keine fertigen Assets zu verwenden, sondern wirklich alles selbst zu pixeln: Jede Wolke, jeder Busch, die Fragezeichen-Blöcke, der Hintergrund und sämtliche Sprites sind in Figma entstanden. Alles pixelgenau aufzubauen und in der Unreal Engine zu verknüpfen, hat einiges an Geduld gekostet – macht das Spiel aber komplett zu meinem eigenen Ding.</p>
         <p class="mono">2026 · Unreal Engine · Pixel Art</p>
       </div>
-      <video class="spiel-video" src="videos/spiel-01.mp4" controls preload="metadata" playsinline></video>
+      <video class="spiel-video" src="videos/spiel-01.mp4" controls muted loop playsinline preload="metadata" data-auto></video>
     </div>
 
     <!-- Laufband mit den Grafiken aus dem Spiel -->
@@ -326,11 +332,9 @@
     <div class="festival-mockups">
       <figure class="festival-bild festival-gross">
         <img class="gross-klick" src="bilder/rth-plakat-mockup.jpg" alt="Mockup: Festivalplakat Rock The Hill an einer Betonwand">
-        <figcaption class="mono">Plakat · A1</figcaption>
       </figure>
       <figure class="festival-bild">
         <img class="gross-klick" src="bilder/rth-merch-mockup.jpg" alt="Mockup: Ticket, Sticker und zwei Festivalbändchen">
-        <figcaption class="mono">Ticket · Sticker · Bändchen (Gast &amp; Crew)</figcaption>
       </figure>
     </div>
   </section>
@@ -404,6 +408,54 @@
       </figure>
     </div>
   </section>
+
+  <!-- FUSSZEILE -->
+  <footer class="fusszeile">
+    <span class="mono">© 2026 Eva-Maria Ford</span>
+    <span class="mono"><button class="rechtliches-link" data-oeffne="impressum">Impressum</button> · <button class="rechtliches-link" data-oeffne="datenschutz">Datenschutz</button></span>
+  </footer>
+
+  <!-- IMPRESSUM -->
+  <div class="rechtliches" id="impressum" hidden>
+    <div class="rechtliches-box">
+      <button class="rechtliches-zu" aria-label="Schließen">&#10005;</button>
+      <h2>Impressum</h2>
+      <h3>Angaben gemäß § 5 DDG</h3>
+      <p>Eva-Maria Ford<br>Bgm.-Humbs-Str. 6<br>93142 Maxhütte-Haidhof</p>
+      <h3>Kontakt</h3>
+      <p>E-Mail: <a href="mailto:eva.ford.maria@gmail.com">eva.ford.maria@gmail.com</a></p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>Eva-Maria Ford (Anschrift wie oben)</p>
+      <h3>Urheberrecht</h3>
+      <p>Alle Inhalte dieser Website – Fotos, Filme, Zeichnungen, Drucke, Grafiken und Texte – sind, soweit nicht anders gekennzeichnet, von mir erstellt und unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung bedürfen meiner schriftlichen Zustimmung.</p>
+      <p>„Pixel Invaders“ ist ein nicht-kommerzielles Fanprojekt im Rahmen meines Studiums. „Super Mario“ und „Space Invaders“ sind Marken ihrer jeweiligen Inhaber. Das Redesign „Rock The Hill“ ist eine Studienarbeit und kein offizielles Material des Festivals.</p>
+      <h3>Haftung für Links</h3>
+      <p>Diese Website enthält Links zu externen Seiten (z. B. Instagram). Für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich.</p>
+    </div>
+  </div>
+
+  <!-- DATENSCHUTZ -->
+  <div class="rechtliches" id="datenschutz" hidden>
+    <div class="rechtliches-box">
+      <button class="rechtliches-zu" aria-label="Schließen">&#10005;</button>
+      <h2>Datenschutz</h2>
+      <h3>1. Verantwortliche</h3>
+      <p>Eva-Maria Ford, Bgm.-Humbs-Str. 6, 93142 Maxhütte-Haidhof<br>E-Mail: <a href="mailto:eva.ford.maria@gmail.com">eva.ford.maria@gmail.com</a></p>
+      <h3>2. Hosting über GitHub Pages</h3>
+      <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browser-Informationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung). Dabei kann es zu einer Übermittlung in die USA kommen. Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+      <h3>3. Google Fonts</h3>
+      <p>Für die Schriftarten nutzt diese Seite Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Laden der Seite stellt Ihr Browser eine Verbindung zu Servern von Google her, wodurch Google Ihre IP-Adresse erfährt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (einheitliche, ansprechende Darstellung). Mehr dazu: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+      <h3>4. Keine Cookies, kein Tracking</h3>
+      <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Videos werden direkt von dieser Seite abgespielt, nicht über externe Dienste.</p>
+      <h3>5. Kontakt per E-Mail</h3>
+      <p>Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und lösche sie, sobald sie nicht mehr benötigt werden.</p>
+      <h3>6. Externe Links</h3>
+      <p>Beim Klick auf den Link zu Instagram verlassen Sie diese Website. Erst dann gelten die Datenschutzbestimmungen von Instagram (Meta).</p>
+      <h3>7. Ihre Rechte</h3>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Wenden Sie sich dafür an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Bayern etwa beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p>
+      <p class="mono">Stand: Dezember 2026</p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

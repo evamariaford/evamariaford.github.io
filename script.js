@@ -282,7 +282,7 @@ const stempelFarben = ["#f5010a", "#7aced7", "#011451"];
 document.addEventListener("click", (event) => {
   // Kein Stempel auf: Links, Buttons, Videos, Magazin, Drucken, Inner-Time-Fotos, Polaroids,
   // Zeichnungen (Lupe), Spielgrafiken und allen Bildern, die sich groß öffnen
-  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung, .foto, .polaroid, .sprite-band, .portrait, .skill, .stempel-werkzeug, .magazin-muster")) return;
+  if (event.target.closest("a, button, video, iframe, input, .buch, .druck, .konsum-bild, .gross-klick, .karussell, .grossansicht, .zeichnung, .foto, .polaroid, .sprite-band, .portrait, .skill, .stempel-werkzeug, .magazin-muster, .leiste, .fab, .menue, .rechtliches, .fusszeile")) return;
 
   const abdruck = document.createElement("div");
   abdruck.className = "klick-stempel";
@@ -323,3 +323,89 @@ document.querySelector(".sprite-spur")?.addEventListener("click", (event) => {
   grafik.classList.add("huepft");
   grafik.addEventListener("animationend", () => grafik.classList.remove("huepft"), { once: true });
 });
+
+
+// ===== NAVIGATION: LEISTE PASST SICH BEIM SCROLLEN AN =====
+const leiste = document.querySelector(".leiste");
+const leistenLinks = document.querySelectorAll(".leiste-links a");
+
+function leisteAktualisieren() {
+  const titelHoehe = document.querySelector(".titelseite").offsetHeight;
+  leiste.classList.toggle("gescrollt", window.scrollY > titelHoehe * 0.6);
+  leiste.classList.toggle("oben", window.scrollY <= titelHoehe * 0.6);
+
+  // Welcher Abschnitt ist gerade zu sehen? Dessen Link bekommt den roten Strich.
+  let aktuell = "";
+  document.querySelectorAll("section[id]").forEach((abschnitt) => {
+    if (abschnitt.getBoundingClientRect().top < window.innerHeight * 0.4) aktuell = abschnitt.id;
+  });
+  leistenLinks.forEach((link) => link.classList.toggle("aktiv", link.getAttribute("href") === "#" + aktuell));
+}
+window.addEventListener("scroll", leisteAktualisieren, { passive: true });
+leisteAktualisieren();
+
+// ===== MENÜ-BUTTON (FAB) ÖFFNET DAS VOLLBILD-MENÜ =====
+const fab = document.querySelector(".fab");
+const menue = document.querySelector(".menue");
+
+function menueUmschalten(offen) {
+  menue.hidden = !offen;
+  fab.classList.toggle("offen", offen);
+  fab.setAttribute("aria-expanded", offen);
+  fab.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
+  document.body.style.overflow = offen ? "hidden" : "";
+}
+fab.addEventListener("click", () => menueUmschalten(menue.hidden));
+menue.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menueUmschalten(false)));
+
+// ===== IMPRESSUM & DATENSCHUTZ =====
+document.querySelectorAll("[data-oeffne]").forEach((knopf) => {
+  knopf.addEventListener("click", () => {
+    document.getElementById(knopf.dataset.oeffne).hidden = false;
+    document.body.style.overflow = "hidden";
+  });
+});
+document.querySelectorAll(".rechtliches").forEach((fenster) => {
+  fenster.addEventListener("click", (event) => {
+    // Schließen über das X oder einen Klick neben das Fenster
+    if (event.target === fenster || event.target.closest(".rechtliches-zu")) {
+      fenster.hidden = true;
+      document.body.style.overflow = "";
+    }
+  });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  document.querySelectorAll(".rechtliches").forEach((f) => (f.hidden = true));
+  menueUmschalten(false);
+});
+
+// ===== VIDEOS SPIELEN AUTOMATISCH, SOBALD SIE IM BILD SIND =====
+// Browser erlauben automatisches Abspielen nur stumm – Ton per Klick auf das Lautsprecher-Symbol.
+const videoBeobachter = new IntersectionObserver((eintraege) => {
+  eintraege.forEach((eintrag) => {
+    const video = eintrag.target;
+    if (eintrag.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll("video[data-auto]").forEach((video) => videoBeobachter.observe(video));
+
+// ===== PIXEL INVADERS: BAND LÄUFT BEIM SCROLLEN SCHNELLER =====
+let letzteScrollPos = window.scrollY;
+let tempo = 1;
+function bandTempo() {
+  const band = document.querySelector(".sprite-spur");
+  const animation = band && band.getAnimations()[0];
+  if (animation) {
+    tempo += (1 - tempo) * 0.08; // gleitet langsam zurück auf normales Tempo
+    animation.playbackRate = tempo;
+  }
+  requestAnimationFrame(bandTempo);
+}
+window.addEventListener("scroll", () => {
+  const strecke = Math.abs(window.scrollY - letzteScrollPos);
+  letzteScrollPos = window.scrollY;
+  tempo = Math.min(8, tempo + strecke * 0.05); // je schneller gescrollt, desto schneller das Band
+}, { passive: true });
+bandTempo();
